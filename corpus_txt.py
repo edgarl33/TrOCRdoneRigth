@@ -49,7 +49,7 @@ def leer_carpeta_txt(carpeta_xml: str, carpeta_salida: str) -> None:
 
 # ── Main ──────────────────────────────────────────────────────────────────────
 
-ruta_base_entrada = Path("dataset_representativo")
+ruta_base_entrada = Path('/home/gil_unam/dataset_representativo')
 ruta_base_salida  = Path("transcripcion_txt")  # will be created next to your dataset folder
 
 datasets = ["entrenamiento", "evaluacion", "test"]

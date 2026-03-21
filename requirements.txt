@@ -1,0 +1,4 @@
+Pillow
+Torch
+Transformers
+Numpy

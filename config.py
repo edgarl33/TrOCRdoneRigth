@@ -29,7 +29,7 @@ TRAIN_BATCH_SIZE        = 8
 EVAL_BATCH_SIZE         = 8
 LEARNING_RATE           = 5e-5
 WARMUP_STEPS            = 200
-FP16                    = True  # Solo False si es con CPU
+FP16                    = True 
  
 EVAL_STEPS              = 500
 SAVE_STEPS              = 500
