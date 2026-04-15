@@ -19,7 +19,7 @@ def load_model(model_path: str | None = None) -> tuple[TrOCRProcessor, VisionEnc
         (processor, model) tuple ready for training or inference.
     """
     source = model_path if model_path else BASE_MODEL
-    print(f"[INFO] Usando modelo de : {source}")
+    print(f"[INFO] Loading model from: {source}")
 
     processor = TrOCRProcessor.from_pretrained(source)
     model     = VisionEncoderDecoderModel.from_pretrained(source)

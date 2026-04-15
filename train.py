@@ -36,29 +36,25 @@ def main():
     # 3. Training arguments
     # ------------------------------------------------------------------
     training_args = Seq2SeqTrainingArguments(
-        output_dir             = str(OUTPUT_DIR),
-        predict_with_generate  = True,
+    output_dir            = str(OUTPUT_DIR),
+    predict_with_generate = True,
 
-        # Evaluation & checkpointing
-        evaluation_strategy    = "steps",
-        eval_steps             = EVAL_STEPS,
-        save_steps             = SAVE_STEPS,
-        logging_steps          = LOGGING_STEPS,
-        save_total_limit       = SAVE_TOTAL_LIMIT,
+    eval_strategy         = "epoch",   # ← was evaluation_strategy
+    save_strategy         = "epoch",
+    logging_strategy      = "epoch",
+    save_total_limit      = 3,
 
-        # Hyperparameters
-        num_train_epochs       = NUM_EPOCHS,
-        per_device_train_batch_size = TRAIN_BATCH_SIZE,
-        per_device_eval_batch_size  = EVAL_BATCH_SIZE,
-        learning_rate          = LEARNING_RATE,
-        warmup_steps           = WARMUP_STEPS,
-        fp16                   = FP16,
+    num_train_epochs      = NUM_EPOCHS,
+    per_device_train_batch_size = TRAIN_BATCH_SIZE,
+    per_device_eval_batch_size  = EVAL_BATCH_SIZE,
+    learning_rate         = LEARNING_RATE,
+    warmup_steps          = WARMUP_STEPS,
+    fp16                  = FP16,
 
-        # Best model selection
-        load_best_model_at_end = True,
-        metric_for_best_model  = "cer",
-        greater_is_better      = False,   # lower CER = better
-    )
+    load_best_model_at_end = True,
+    metric_for_best_model  = "cer",
+    greater_is_better      = False,
+                                )
 
     # ------------------------------------------------------------------
     # 4. Trainer
@@ -74,13 +70,13 @@ def main():
     # ------------------------------------------------------------------
     # 5. Train
     # ------------------------------------------------------------------
-    print("[INFO] Empezando entrenamiento...\n")
+    print("[INFO] Starting training...\n")
     trainer.train()
 
     # ------------------------------------------------------------------
     # 6. Save best model
     # ------------------------------------------------------------------
-    print(f"\n[INFO] Guardando el mejor modelo {BEST_MODEL_DIR}")
+    print(f"\n[INFO] Saving best model to {BEST_MODEL_DIR}")
     model.save_pretrained(str(BEST_MODEL_DIR))
     processor.save_pretrained(str(BEST_MODEL_DIR))
     print("[INFO] Done.")

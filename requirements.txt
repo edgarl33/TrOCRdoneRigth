@@ -1,4 +1,39 @@
-Pillow
-Torch
-Transformers
-Numpy
+# ─────────────────────────────────────────────
+# TrOCR HTR Pipeline — Requirements
+# Colonial Nahuatl Manuscript Transcription
+# Python >= 3.9 recommended
+# ─────────────────────────────────────────────
+ 
+# ── Core deep learning ──────────────────────
+torch>=2.1.0
+torchvision>=0.16.0
+ 
+# ── HuggingFace ecosystem ────────────────────
+transformers>=4.38.0        # VisionEncoderDecoderModel, TrOCRProcessor
+datasets>=2.18.0            # optional: used if you wrap splits as HF datasets
+accelerate>=0.27.0          # required by Seq2SeqTrainer
+evaluate>=0.4.1             # optional: kept for API compatibility, CER via jiwer below
+ 
+# ── OCR metric ───────────────────────────────
+jiwer>=3.0.3                # local CER/WER — avoids HF Hub download hangs
+ 
+# ── PAGE XML parsing ─────────────────────────
+lxml>=5.1.0                 # fast XML parsing for Transkribus PAGE XML exports
+ 
+# ── Image processing ─────────────────────────
+Pillow>=10.2.0              # image loading and transforms
+ 
+# ── Numerical / data utilities ───────────────
+numpy>=1.26.0
+pandas>=2.2.0               # optional: useful for logging metrics to CSV
+ 
+# ── Training curve visualization ─────────────
+matplotlib>=3.8.0           # plot_curves.py — reads trainer_state.json
+ 
+# ── Experiment tracking (optional) ───────────
+# tensorboard>=2.16.0       # uncomment if using TensorBoard logging
+# wandb>=0.16.0             # uncomment if using Weights & Biases
+ 
+# ── Utilities ────────────────────────────────
+tqdm>=4.66.0                # progress bars during evaluation / data loading
+scikit-learn>=1.4.0         # optional: confusion matrix, stratified splits

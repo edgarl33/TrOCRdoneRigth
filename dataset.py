@@ -32,9 +32,9 @@ class HTRDataset(Dataset):
 
         folder = Path(folder)
         if not folder.exists():
-            raise FileNotFoundError(f"Dataset folder no encontrado: {folder}")
+            raise FileNotFoundError(f"Dataset folder not found: {folder}")
 
-        # Buscando todos los pares de imagenes con su transcripcion en .txt 
+        # Collect all image paths that have a matching .txt file
         self.samples: list[tuple[Path, Path]] = []
         for ext in IMAGE_EXTENSIONS:
             for img_path in sorted(folder.glob(ext)):
@@ -42,12 +42,12 @@ class HTRDataset(Dataset):
                 if txt_path.exists():
                     self.samples.append((img_path, txt_path))
                 else:
-                    print(f"[WARNING] No se encuentra transcripcion para la imagen {img_path.name}, pasando al siguiente.")
+                    print(f"[WARNING] No transcription found for {img_path.name}, skipping.")
 
         if len(self.samples) == 0:
-            raise ValueError(f"No hay par de imagen/transcripcion en {folder}")
+            raise ValueError(f"No image/transcription pairs found in {folder}")
 
-        print(f"[INFO] Cargando {len(self.samples)} ejemplos de {folder}")
+        print(f"[INFO] Loaded {len(self.samples)} samples from {folder}")
 
     def __len__(self) -> int:
         return len(self.samples)
@@ -55,11 +55,11 @@ class HTRDataset(Dataset):
     def __getitem__(self, idx: int) -> dict:
         img_path, txt_path = self.samples[idx]
 
-        # --- Imagen ---
+        # --- Image ---
         image        = Image.open(img_path).convert("RGB")
         pixel_values = self.processor(images=image, return_tensors="pt").pixel_values.squeeze()
 
-        # --- Transcripcion ---
+        # --- Transcription ---
         text   = txt_path.read_text(encoding="utf-8").strip()
         labels = self.processor.tokenizer(
             text,
